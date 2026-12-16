@@ -28,6 +28,7 @@
 		    highlight-indent-guides
 		    company
 		    catppuccin-theme
+		    supersonic
 		    gptel
 		    gptel-agent))
 
@@ -80,6 +81,11 @@
 			      (indent-region (point-min) (point-max))))
 
 (setq eat-term-name "xterm-256color")
+
+;; ~/.authinfo: machine 9frontin.hu login username password passwd port 25519
+(setq supersonic-host "https://9frontin.hu:25519"
+      supersonic-enable-scrobbling t)
+(global-set-key (kbd "C-c m") #'supersonic)
 
 ;; ~/.authinfo: machine 9frontin.hu login apikey password sk-secret-api-key-goes-here port 8200
 (setq
