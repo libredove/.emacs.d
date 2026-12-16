@@ -1,0 +1,89 @@
+;; -*- lexical-binding: t; -*-
+(server-start)
+(setq inhibit-startup-message t) 
+(setq initial-scratch-message nil)
+
+(when (eq system-type 'darwin)
+  (setq ns-option-modifier 'meta)
+  (setq ns-right-option-modifier 'none))
+
+(defun sane-package-management (pkglist)
+  (while pkglist
+    (straight-use-package (car pkglist))
+    (setq pkglist (cdr pkglist))))
+
+(setq ld-pkg-list '(
+		    '(eat :type git
+			  :host codeberg
+			  :repo "akib/emacs-eat"
+			  :files ("*.el" ("term" "term/*.el") "*.texi"
+				  "*.ti" ("terminfo/e" "terminfo/e/*")
+				  ("terminfo/65" "terminfo/65/*")
+				  ("integration" "integration/*")
+				  (:exclude ".dir-locals.el" "*-tests.el")))
+		    which-key
+		    pulsar
+		    ivy
+		    highlight-indent-guides
+		    company
+		    catppuccin-theme
+		    gptel
+		    gptel-agent))
+
+(defvar bootstrap-version)
+(let ((bootstrap-file
+       (expand-file-name
+        "straight/repos/straight.el/bootstrap.el"
+        (or (bound-and-true-p straight-base-dir)
+            user-emacs-directory)))
+      (bootstrap-version 7))
+  (unless (file-exists-p bootstrap-file)
+    (with-current-buffer
+        (url-retrieve-synchronously
+         "https://raw.githubusercontent.com/radian-software/straight.el/develop/install.el"
+         'silent 'inhibit-cookies)
+      (goto-char (point-max))
+      (eval-print-last-sexp)))
+  (load bootstrap-file nil 'nomessage))
+
+(sane-package-management ld-pkg-list)
+
+(fset 'yes-or-no-p 'y-or-n-p)
+
+(setq catppuccin-flavor 'latte)
+(load-theme 'catppuccin :no-confirm)
+(catppuccin-set-color 'base "#ffffff")
+(catppuccin-reload)
+
+(add-to-list 'default-frame-alist
+	     '(font . "Iosevka ld-13"))
+
+(electric-pair-mode 1)
+(electric-indent-mode 1)
+(global-prettify-symbols-mode 1)
+(pulsar-global-mode 1)
+(ivy-mode 1)
+(highlight-indent-guides-mode 1)
+(show-paren-mode 1)
+(blink-cursor-mode 0)
+(delete-trailing-whitespace-mode 1)
+(global-display-line-numbers-mode 1)
+
+(add-hook 'after-init-hook 'global-company-mode)
+(add-hook 'eshell-load-hook #'eat-eshell-mode)
+(add-hook 'eshell-load-hook #'eat-eshell-visual-command-mode)
+(add-hook 'server-after-make-frame-hook #'catppuccin-reload)
+(add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
+(add-hook 'gptel-post-response-functions 'gptel-end-of-response)
+(add-hook 'before-save-hook (lambda ()
+			      (indent-region (point-min) (point-max))))
+
+;; ~/.authinfo: machine 9frontin.hu login apikey password sk-secret-api-key-goes-here port 8200
+(setq
+ gptel-model 'qwenny
+ gptel-track-media 1
+ gptel-backend (gptel-make-openai "9"
+		 :stream t
+		 :protocol "https"
+		 :host "9frontin.hu:8200"
+		 :models '(qwenny)))

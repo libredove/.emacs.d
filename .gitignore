@@ -1,0 +1,8 @@
+straight/repos/
+straight/build/
+straight/build-cache.el
+tramp
+auto-save-list/
+eln-cache/
+eshell/
+**/*~
