@@ -16,11 +16,13 @@
 		    '(eat :type git
 			  :host codeberg
 			  :repo "akib/emacs-eat"
+			  :custom (eat-term-name "xterm-256color")
 			  :files ("*.el" ("term" "term/*.el") "*.texi"
 				  "*.ti" ("terminfo/e" "terminfo/e/*")
 				  ("terminfo/65" "terminfo/65/*")
 				  ("integration" "integration/*")
 				  (:exclude ".dir-locals.el" "*-tests.el")))
+		    magit
 		    which-key
 		    pulsar
 		    ivy
@@ -80,10 +82,10 @@
 
 ;; ~/.authinfo: machine 9frontin.hu login apikey password sk-secret-api-key-goes-here port 8200
 (setq
- gptel-model 'qwenny
+ gptel-model 'ds411214
  gptel-track-media 1
  gptel-backend (gptel-make-openai "9"
 		 :stream t
 		 :protocol "https"
 		 :host "9frontin.hu:8200"
-		 :models '(qwenny)))
+		 :models '(ds411214)))
