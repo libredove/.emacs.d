@@ -16,7 +16,6 @@
 		    '(eat :type git
 			  :host codeberg
 			  :repo "akib/emacs-eat"
-			  :custom (eat-term-name "xterm-256color")
 			  :files ("*.el" ("term" "term/*.el") "*.texi"
 				  "*.ti" ("terminfo/e" "terminfo/e/*")
 				  ("terminfo/65" "terminfo/65/*")
@@ -79,6 +78,8 @@
 (add-hook 'gptel-post-response-functions 'gptel-end-of-response)
 (add-hook 'before-save-hook (lambda ()
 			      (indent-region (point-min) (point-max))))
+
+(setq eat-term-name "xterm-256color")
 
 ;; ~/.authinfo: machine 9frontin.hu login apikey password sk-secret-api-key-goes-here port 8200
 (setq
