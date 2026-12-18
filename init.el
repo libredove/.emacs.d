@@ -82,6 +82,20 @@
 
 (setq eat-term-name "xterm-256color")
 
+(let ((brew-prefix
+       (cond ((file-directory-p "/opt/homebrew") "/opt/homebrew")
+             ((file-directory-p "/usr/local/Homebrew") "/usr/local")
+             ((file-directory-p "/home/linuxbrew/.linuxbrew") "/home/linuxbrew/.linuxbrew"))))
+  (when brew-prefix
+    (let ((brew-bin (expand-file-name "bin" brew-prefix))
+          (brew-sbin (expand-file-name "sbin" brew-prefix)))
+      (setenv "HOMEBREW_PREFIX" brew-prefix)
+      (setenv "HOMEBREW_CELLAR" (expand-file-name "Cellar" brew-prefix))
+      (setenv "HOMEBREW_REPOSITORY" (expand-file-name "Homebrew" brew-prefix))
+      (setenv "PATH" (concat brew-bin ":" brew-sbin ":" (getenv "PATH")))
+      (add-to-list 'exec-path brew-bin)
+      (add-to-list 'exec-path brew-sbin))))
+
 ;; ~/.authinfo: machine 9frontin.hu login username password passwd port 25519
 (setq supersonic-host "https://9frontin.hu:25519"
       supersonic-enable-scrobbling t)
