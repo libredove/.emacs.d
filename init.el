@@ -78,7 +78,7 @@
 (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
 (add-hook 'gptel-post-response-functions 'gptel-end-of-response)
 (add-hook 'before-save-hook (lambda ()
-			      (indent-region (point-min) (point-max))))
+			      (indent-according-to-mode (point-min) (point-max))))
 
 (setq eat-term-name "xterm-256color")
 
