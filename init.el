@@ -80,6 +80,11 @@
 (add-hook 'before-save-hook (lambda ()
 			      (indent-according-to-mode (point-min) (point-max))))
 
+(setq org-capture-templates
+      '(("j" "Journal" entry
+         (file+olp+datetree "~/journal/README.org")
+         "** %?\n  %U")))
+
 (setq eat-term-name "xterm-256color")
 (setenv "EDITOR" "emacsclient")
 
