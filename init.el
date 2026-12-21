@@ -85,6 +85,8 @@
          (file+olp+datetree "~/journal/README.org")
          "** %?\n  %U")))
 
+(setq sentence-end-double-space nil)
+
 (setq eat-term-name "xterm-256color")
 (setenv "EDITOR" "emacsclient")
 
