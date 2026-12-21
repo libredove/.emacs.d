@@ -81,6 +81,7 @@
 			      (indent-according-to-mode (point-min) (point-max))))
 
 (setq eat-term-name "xterm-256color")
+(setenv "EDITOR" "emacsclient")
 
 (let ((brew-prefix
        (cond ((file-directory-p "/opt/homebrew") "/opt/homebrew")
@@ -96,10 +97,10 @@
       (add-to-list 'exec-path brew-bin)
       (add-to-list 'exec-path brew-sbin))))
 
-;; ~/.authinfo: machine 9frontin.hu login username password passwd port 25519
-(setq supersonic-host "https://9frontin.hu:25519"
-      supersonic-enable-scrobbling t)
-(global-set-key (kbd "C-c m") #'supersonic)
+;; ;; ~/.authinfo: machine 9frontin.hu login username password passwd port 25519
+;; (setq supersonic-host "https://9frontin.hu:25519"
+;;       supersonic-enable-scrobbling t)
+;; (global-set-key (kbd "C-c m") #'supersonic)
 
 ;; ~/.authinfo: machine 9frontin.hu login apikey password sk-secret-api-key-goes-here port 8200
 (setq
