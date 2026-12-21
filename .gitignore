@@ -3,7 +3,7 @@ straight/build/
 straight/build-cache.el
 transient/
 auto-save-list/
-eln-cache/
+*cache/
 eshell/
 **/*~
 **/*#*
