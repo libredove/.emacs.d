@@ -166,3 +166,5 @@
 		 :protocol "https"
 		 :host "evropa.9frontin.hu"
 		 :models '(evropa)))
+
+(global-set-key (kbd "C-c b") #'bible-gateway-get-passage)
