@@ -30,6 +30,7 @@
 		    company
 		    catppuccin-theme
 		    supersonic
+		    bible-gateway
 		    gptel
 		    gptel-agent))
 
@@ -86,7 +87,16 @@
          (file+olp+datetree "~/journal/README.org")
          "** %?\n  %U")))
 
-(setq sentence-end-double-space nil)
+(setq sentence-end-double-space nil
+      bible-gateway-bible-version "KAR"
+      initial-scratch-message
+	(concat ";;; *scratch* ;;;\n\n"
+		(string-join
+		 (mapcar (lambda (line) (concat ";;; " line))
+			 (split-string (bible-gateway-get-verse) "\n"))
+		 "\n")
+		"\n;;;\n"))
+(define-global-abbrev "drc" "Draca <3")
 
 (setq eat-term-name "xterm-256color")
 (setenv "EDITOR" "emacsclient")
