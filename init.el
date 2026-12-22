@@ -31,6 +31,7 @@
 		    catppuccin-theme
 		    supersonic
 		    bible-gateway
+		    emms
 		    gptel
 		    gptel-agent))
 
@@ -168,3 +169,8 @@
 		 :models '(evropa)))
 
 (global-set-key (kbd "C-c b") #'bible-gateway-get-passage)
+(put 'upcase-region 'disabled nil)
+
+(emms-all)
+(setq emms-player-list '(emms-player-mpv)
+      emms-info-functions '(emms-info-native))
