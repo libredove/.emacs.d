@@ -133,6 +133,18 @@
       (supersonic-playback-enqueue ids)
       (message "Added %d track(s) to the queue" (length ids)))))
 
+(defun my/org-attach-region-lines (beg end &optional method)
+  "Attach each non-empty file path line in region BEG..END to the current Org heading."
+  (interactive "r")
+  (require 'org-attach)
+  (let ((lines (split-string (buffer-substring-no-properties beg end) "\n" t "[ \t\r]+")))
+    (dolist (file lines)
+      (let ((expanded (expand-file-name (string-trim file))))
+        (if (file-exists-p expanded)
+            (org-attach-attach expanded nil method)
+          (message "Skipping missing file: %s" expanded))))))
+
+
 ;; ~/.authinfo: machine 9frontin.hu login apikey password sk-secret-api-key-goes-here port 8200
 (setq
  gptel-model 'evropa
