@@ -1,11 +1,12 @@
 ;; -*- lexical-binding: t; -*-
 (server-start)
-(setq inhibit-startup-message t) 
+(setq inhibit-startup-message t)
 (setq initial-scratch-message nil)
 
 (when (eq system-type 'darwin)
-  (setq ns-option-modifier 'meta)
-  (setq ns-right-option-modifier 'none))
+  (setq ns-option-modifier 'meta
+	ns-right-option-modifier 'none)
+  (set-fontset-font "fontset-default" 'unicode "Apple Color Emoji" nil 'prepend))
 
 (defun sane-package-management (pkglist)
   (while pkglist
@@ -104,17 +105,40 @@
       (add-to-list 'exec-path brew-bin)
       (add-to-list 'exec-path brew-sbin))))
 
-;; ;; ~/.authinfo: machine 9frontin.hu login username password passwd port 25519
-;; (setq supersonic-host "https://9frontin.hu:25519"
-;;       supersonic-enable-scrobbling t)
-;; (global-set-key (kbd "C-c m") #'supersonic)
+;; ~/.authinfo: machine https://z.9frontin.hu login username password passwd port 25519
+(setq supersonic-host "https://z.9frontin.hu"
+      supersonic-enable-scrobbling t)
+(global-set-key (kbd "C-c m") #'supersonic)
+;;; -*- lexical-binding: t; -*-
+(with-eval-after-load 'supersonic
+  (aio-defun my/supersonic-enqueue-playlist ()
+    "Pick a server playlist and append it to the queue."
+    (interactive)
+    (let* ((data (aio-await (supersonic-get-json
+                             (supersonic-build-url "/getPlaylists.view" nil))))
+           (lists (supersonic-recursive-assoc
+                   data '("subsonic-response" "playlists" "playlist")))
+           (choices (mapcar (lambda (p)
+                              (cons (assoc-default "name" p)
+                                    (assoc-default "id" p)))
+                            lists))
+           (id (cdr (assoc (completing-read "Playlist: " choices nil t)
+                           choices)))
+           (full (aio-await (supersonic-get-json
+                             (supersonic-build-url "/getPlaylist.view"
+                                                   `(("id" . ,id))))))
+           (ids (mapcar (lambda (s) (assoc-default "id" s))
+                        (supersonic-recursive-assoc
+                         full '("subsonic-response" "playlist" "entry")))))
+      (supersonic-playback-enqueue ids)
+      (message "Added %d track(s) to the queue" (length ids)))))
 
 ;; ~/.authinfo: machine 9frontin.hu login apikey password sk-secret-api-key-goes-here port 8200
 (setq
- gptel-model 'ds411214
+ gptel-model 'evropa
  gptel-track-media 1
  gptel-backend (gptel-make-openai "9"
 		 :stream t
 		 :protocol "https"
-		 :host "9frontin.hu:8200"
-		 :models '(ds411214)))
+		 :host "evropa.9frontin.hu"
+		 :models '(evropa)))
