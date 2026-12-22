@@ -32,6 +32,7 @@
 		    supersonic
 		    bible-gateway
 		    emms
+		    hackernews
 		    gptel
 		    gptel-agent))
 
@@ -174,3 +175,4 @@
 (emms-all)
 (setq emms-player-list '(emms-player-mpv)
       emms-info-functions '(emms-info-native))
+
