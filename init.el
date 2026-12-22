@@ -72,6 +72,7 @@
 (blink-cursor-mode 0)
 (delete-trailing-whitespace-mode 1)
 (global-display-line-numbers-mode 1)
+(abbrev-mode 1)
 
 (add-hook 'after-init-hook 'global-company-mode)
 (add-hook 'eshell-load-hook #'eat-eshell-mode)
@@ -79,6 +80,7 @@
 (add-hook 'server-after-make-frame-hook #'catppuccin-reload)
 (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
 (add-hook 'gptel-post-response-functions 'gptel-end-of-response)
+(add-hook 'org-mode-hook (lambda () (abbrev-mode)))
 (add-hook 'before-save-hook (lambda ()
 			      (indent-according-to-mode (point-min) (point-max))))
 
