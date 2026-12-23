@@ -1,5 +1,4 @@
 ;; -*- lexical-binding: t; -*-
-(server-start)
 (setq inhibit-startup-message t)
 (setq initial-scratch-message nil)
 
