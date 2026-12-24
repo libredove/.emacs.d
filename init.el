@@ -76,6 +76,7 @@
 (abbrev-mode 1)
 
 (add-hook 'after-init-hook 'global-company-mode)
+(add-hook 'find-file-hook 'highlight-indent-guides-mode)
 (add-hook 'eshell-load-hook #'eat-eshell-mode)
 (add-hook 'eshell-load-hook #'eat-eshell-visual-command-mode)
 (add-hook 'server-after-make-frame-hook #'catppuccin-reload)
