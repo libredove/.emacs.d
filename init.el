@@ -7,8 +7,8 @@
 (when (eq system-type 'darwin)
   (setq ns-option-modifier 'meta
         ns-right-option-modifier 'none)
-  (set-fontset-font "fontset-default" 'unicode "Apple Color Emoji" nil 'prepend))
-
+  (when (display-graphic-p)
+    (set-fontset-font "fontset-default" 'unicode "Apple Color Emoji" nil 'prepend)))
 ;;; Packages
 
 (defun sane-package-management (packages)
@@ -64,10 +64,15 @@
 
 ;;; Appearance and minor modes
 
+(defun catppuccin-helper ()
+  (load-theme 'catppuccin :no-confirm)
+  (catppuccin-set-color 'base "#ffffff")
+  (catppuccin-reload))
+
 (setq catppuccin-flavor 'latte)
-(load-theme 'catppuccin :no-confirm)
-(catppuccin-set-color 'base "#ffffff")
-(catppuccin-reload)
+(when (not (and (eq system-type 'darwin)
+		(not (featurep 'ns))))
+  (catppuccin-helper))
 
 (add-to-list 'default-frame-alist '(font . "Iosevka ld-13"))
 
@@ -88,7 +93,9 @@
 (add-hook 'find-file-hook #'highlight-indent-guides-mode)
 (add-hook 'eshell-load-hook #'eat-eshell-mode)
 (add-hook 'eshell-load-hook #'eat-eshell-visual-command-mode)
-(add-hook 'server-after-make-frame-hook #'catppuccin-reload)
+(when (not (and (eq system-type 'darwin)
+		(not (featurep 'ns))))
+  (add-hook 'server-after-make-frame-hook #'catppuccin-reload))
 (add-hook 'gptel-post-stream-hook #'gptel-auto-scroll)
 (add-hook 'gptel-post-response-functions #'gptel-end-of-response)
 (add-hook 'org-mode-hook #'abbrev-mode)
