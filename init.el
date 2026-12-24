@@ -68,7 +68,6 @@
 (global-prettify-symbols-mode 1)
 (pulsar-global-mode 1)
 (ivy-mode 1)
-(highlight-indent-guides-mode 1)
 (show-paren-mode 1)
 (blink-cursor-mode 0)
 (delete-trailing-whitespace-mode 1)
