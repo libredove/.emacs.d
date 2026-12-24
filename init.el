@@ -99,7 +99,7 @@
 (setq org-attach-store-link-p 'attached
       org-capture-templates
       '(("j" "Journal" entry
-         (file+olp+datetree "~/journal/README.org")
+         (file+olp+datetree "~/journal/j.org")
          "** %?\n  %U")))
 
 ;;; Scratch message and environment
