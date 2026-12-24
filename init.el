@@ -60,7 +60,7 @@
 
 (sane-package-management ld-pkg-list)
 
-(fset 'yes-or-no-p #'y-or-no-p)
+(setq use-short-answers t)
 
 ;;; Appearance and minor modes
 
