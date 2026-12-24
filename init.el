@@ -1,5 +1,4 @@
 ;; -*- lexical-binding: t; -*-
-(server-start)
 (setq inhibit-startup-message t)
 (setq initial-scratch-message nil)
 
@@ -30,6 +29,9 @@
 		    company
 		    catppuccin-theme
 		    supersonic
+		    bible-gateway
+		    emms
+		    hackernews
 		    gptel
 		    gptel-agent))
 
@@ -71,6 +73,7 @@
 (blink-cursor-mode 0)
 (delete-trailing-whitespace-mode 1)
 (global-display-line-numbers-mode 1)
+(abbrev-mode 1)
 
 (add-hook 'after-init-hook 'global-company-mode)
 (add-hook 'eshell-load-hook #'eat-eshell-mode)
@@ -78,6 +81,7 @@
 (add-hook 'server-after-make-frame-hook #'catppuccin-reload)
 (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
 (add-hook 'gptel-post-response-functions 'gptel-end-of-response)
+(add-hook 'org-mode-hook (lambda () (abbrev-mode)))
 (add-hook 'before-save-hook (lambda ()
 			      (indent-according-to-mode (point-min) (point-max))))
 
@@ -88,7 +92,16 @@
          (file+olp+datetree "~/journal/README.org")
          "** %?\n  %U")))
 
-(setq sentence-end-double-space nil)
+(setq sentence-end-double-space nil
+      bible-gateway-bible-version "KAR"
+      initial-scratch-message
+	(concat ";;; *scratch* ;;;\n\n"
+		(string-join
+		 (mapcar (lambda (line) (concat ";;; " line))
+			 (split-string (bible-gateway-get-verse) "\n"))
+		 "\n")
+		"\n;;;\n"))
+(define-global-abbrev "drc" "Draca <3")
 
 (setq eat-term-name "xterm-256color")
 (setenv "EDITOR" "emacsclient")
@@ -156,3 +169,11 @@
 		 :protocol "https"
 		 :host "evropa.9frontin.hu"
 		 :models '(evropa)))
+
+(global-set-key (kbd "C-c b") #'bible-gateway-get-passage)
+(put 'upcase-region 'disabled nil)
+
+(emms-all)
+(setq emms-player-list '(emms-player-mpv)
+      emms-info-functions '(emms-info-native))
+
