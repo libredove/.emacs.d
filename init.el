@@ -60,7 +60,7 @@
 
 (sane-package-management ld-pkg-list)
 
-(defalias 'yes-or-no-p #'y-or-no-p)
+(fset 'yes-or-no-p #'y-or-no-p)
 
 ;;; Appearance and minor modes
 
@@ -96,7 +96,8 @@
           (lambda ()
             (indent-according-to-mode (point-min) (point-max))))
 
-(setq org-attach-store-link-p 'attached
+(setq org-list-allow-alphabetical t
+      org-attach-store-link-p 'attached
       org-capture-templates
       '(("j" "Journal" entry
          (file+olp+datetree "~/journal/j.org")
