@@ -125,6 +125,11 @@
 
 (setq eat-term-name "xterm-256color")
 (setenv "EDITOR" "emacsclient")
+(setenv "SSH_AGENT_PID" nil)
+(unless (= (string-to-number (or (getenv "gnupg_SSH_AUTH_SOCK_by") "0"))
+           (emacs-pid))
+  (setenv "SSH_AUTH_SOCK"
+          (car (process-lines "gpgconf" "--list-dirs" "agent-ssh-socket"))))
 
 (let ((brew-prefix
        (cond
@@ -188,14 +193,14 @@
 ;;; GPTel, keybindings, and EMMS
 
 ;; ~/.authinfo: machine 9frontin.hu login apikey password sk-secret-api-key-goes-here port 8200
-(setq gptel-model 'evropa
+(setq gptel-model '"synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF:MXFP4_MOE"
       gptel-track-media 1
       gptel-backend
       (gptel-make-openai "9"
                          :stream t
                          :protocol "https"
                          :host "evropa.9frontin.hu"
-                         :models '(evropa)))
+                         :models '("synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF:MXFP4_MOE")))
 
 (global-set-key (kbd "C-c b") #'bible-gateway-get-passage)
 (put 'upcase-region 'disabled nil)
@@ -203,3 +208,5 @@
 (emms-all)
 (setq emms-player-list '(emms-player-mpv)
       emms-info-functions '(emms-info-native))
+
+(setq epg-pinentry-mode 'loopback)
